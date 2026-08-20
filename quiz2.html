@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+.container{
+    height: 50px;
+    width: 500px;
+    margin-top: 50px;
+    border: 2px solid;
+}
+body{
+    background-color: antiquewhite;
+    overflow-x: hidden;
+}
+.container{
+    background-color: antiquewhite;
+    width:450x;
+    height: 500px;
+    margin-left: 500px;
+    margin-top: 100px;
+    padding: 10px;
+}
+h1{
+    font-weight: 30px;
+    color:blueviolet;
+    font-family: 'Times New Roman', Times, serif;
+    border-bottom: 1px solid black;
+    padding-bottom: 20px;
+}
+.quiz{
+    padding: 20px;
+}
+.quiz h2{
+    font-size: 20px;
+}
+.btn{
+    background-color: white;
+    color: #222;
+    width: 100%;
+    border: 1px solid;
+    padding: 10px;
+    margin: 20px 0;
+    text-align: left;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn:hover{
+      color:black;
+}
+.btn:disabled{
+    cursor: no-drop;
+}
+#nxt-btn{
+   background-color: blueviolet;
+   width: 100px;
+   height: 40px;
+   font-weight: bold;
+   cursor: pointer;
+   color: aliceblue;
+}
+.but{
+    text-align: center;
+}
+.correct{
+    background-color: #9aeabc;
+}
+.incorrect{
+    background-color: #ff9393;
+}
+
+
+</style>
+<body>
+
+    <div class="container">
+        <h1>Quiz Game</h1>
+        <div class="quiz">
+            <h2 id="question">Question goes here</h2>
+            <div id="answer-button">
+            <button class="btn">Answer1</button>
+            <button class="btn">Answer2</button>
+            <button class="btn">Answer3</button>
+            <button class="btn">Answer4</button>
+        </div>
+        <div class="but"><button id="nxt-btn">Next</button></div>
+        </div>
+     </div>
+    <script>
+        const quizData = [
+            {
+                question: "Which is the largest animal in the world?",
+                answer: [
+                      {text:"shark",correct:false},
+                       {text:"Blue whale",correct:true},
+                        {text:"Elephant",correct:false},
+                         {text:"Giraffee",correct:false},
+                ]
+            },
+            {
+                question: "Which language is used for web development?",
+                answer:[
+                      {text:"C++",correct:false},
+                       {text:"Python",correct:false},
+                        {text:"HTML",correct:true},
+                         {text:"Java",correct:false},
+
+                ]
+               
+            },
+            {
+                question: "Who wrote 'Hamlet'?",
+                answer:[
+                        {text:"james",correct:true},
+                         {text:"Arferry",correct:false},
+                          {text:"hamlet",correct:false},
+                           {text:"kiragtt",correct:false},
+                ]
+            
+            },
+            {
+                question: "Who is the father of C language?",
+                answer: [
+                      {text:"George",correct:false},
+                       {text:"Vamen helt",correct:false},
+                        {text:"Atlee",correct:false},
+                         {text:"Dennis ritch",correct:true},
+                ]
+            },
+         
+        ];
+        const questionelement=document.getElementById("question");
+        const answerelement=document.getElementById("answer-button");
+        const nextbutton=document.getElementById("nxt-btn");
+
+        let currentquestionindex=0;
+        let score=0;
+
+        function startquiz(){
+            currentquestionindex=0;
+            score=0;
+            nextbutton.innerHTML="Next";
+            showQuestion();
+        };
+        function showQuestion(){
+            resetState();
+            let currentquestion=quizData[currentquestionindex];
+            let questionNo=currentquestionindex+1;
+            questionelement.innerHTML=questionNo+"."+currentquestion.question;
+
+            currentquestion.answer.forEach(answer=>{
+                const button=document.createElement("button");
+                button.innerHTML=answer.text;
+                button.classList.add("btn");
+                answerelement .appendChild(button);
+                if(answer.correct){
+                    button.dataset.correct=answer.correct;
+                }
+                button.addEventListener("click",selectanswer);
+            });
+
+        }
+        function resetState(){
+            nextbutton.style.display="none";
+            while(answerelement.firstChild){
+                answerelement.removeChild(answerelement.firstChild);
+            }
+        }
+        function selectanswer(e){
+            const selectedbtn=e.target;
+            const isCorrect=selectedbtn.dataset.correct==="true" ;
+            if(isCorrect){
+                selectedbtn.classList.add("correct");
+                score++;
+            }
+            else{
+                selectedbtn.classList.add("incorrect");
+            }
+            Array.from(answerelement.children).forEach(button=>{
+                if(button.dataset.correct==="true"){
+                    button.classList.add("correct");
+                }
+                button.disabled=true;
+            }
+            );
+            nextbutton.style.display="block";
+        }
+        function showscore(){
+            resetState();
+            questionelement.innerHTML=`You scored ${score} out of ${quizData.length}!`;
+            nextbutton.innerHTML="Play again";
+            nextbutton.style.display="block";
+        }
+        function handleNextbutton(){
+            currentquestionindex++;
+            if(currentquestionindex<quizData.length){
+                showQuestion();
+            }
+            else{
+                showscore();
+            }
+        }
+
+        nextbutton.addEventListener("click",()=>{
+            if(currentquestionindex<quizData.length){
+                handleNextbutton();
+            }
+            else{
+                startquiz();
+            }
+        })
+        startquiz();
+        
+
+    </script>
+  
+ </body>   
+</body>
+</html>
